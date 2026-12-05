@@ -1,4 +1,7 @@
 const Medicos = (() => {
+  // Mesmos nomes do enum Especialidade da API.
+  const ESPECIALIDADES = ['Cardiologia', 'Dermatologia', 'Neurologia', 'Ortopedia', 'Pediatria', 'Psiquiatria', 'Ginecologia', 'Oftalmologia'];
+
   function page() {
     return `
       <div class="page-header">
@@ -52,7 +55,9 @@ const Medicos = (() => {
           <form id="medico-form">
             <div class="form-group"><label>Nome</label><input type="text" id="med-nome" required value="${isEdit ? medico.nome : ''}"></div>
             <div class="form-group"><label>CRM</label><input type="text" id="med-crm" required value="${isEdit ? medico.crm : ''}"></div>
-            <div class="form-group"><label>Especialidade</label><input type="text" id="med-espec" required value="${isEdit ? medico.especialidade : ''}"></div>
+            <div class="form-group"><label>Especialidade</label><select id="med-espec" required>${ESPECIALIDADES.map(e => `<option ${isEdit && medico.especialidade === e ? 'selected' : ''}>${e}</option>`).join('')}</select></div>
+            <div class="form-group"><label>Email</label><input type="email" id="med-email" required value="${isEdit ? medico.email : ''}"></div>
+            <div class="form-group"><label>Telefone</label><input type="text" id="med-tel" required value="${isEdit ? medico.telefone : ''}"></div>
             <input type="hidden" id="med-id" value="${isEdit ? medico.id : ''}">
             <div class="modal-actions">
               <button type="button" class="btn btn-secondary" onclick="Medicos.closeForm()">Cancelar</button>
@@ -75,7 +80,9 @@ const Medicos = (() => {
     const body = {
       nome: document.getElementById('med-nome').value,
       crm: document.getElementById('med-crm').value,
-      especialidade: document.getElementById('med-espec').value
+      especialidade: document.getElementById('med-espec').value,
+      email: document.getElementById('med-email').value,
+      telefone: document.getElementById('med-tel').value
     };
     try {
       if (id) await Api.put(`/api/medicos/${id}`, body);
