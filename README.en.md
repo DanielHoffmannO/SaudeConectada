@@ -38,11 +38,12 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ## How to Run
 
 ```bash
-docker-compose up --build
+echo "JWT_KEY=$(openssl rand -base64 48)" > .env
+docker compose up -d --build
 ```
 
-- **Front-end:** http://localhost:8080
-- **API (Swagger):** http://localhost:5000/swagger
+- **Front-end:** http://localhost:7002
+- **API (Swagger):** http://localhost:7000/swagger
 
 ## Without Docker
 
